@@ -2,9 +2,6 @@
 
 source "$(dirname "${BASH_SOURCE[0]}")/xdg.sh"
 
-sudo pacman -S --needed --noconfirm \
-  zsh zsh-autosuggestions
-
 
 mkdir -p /tmp/arch-setup
 
