@@ -23,7 +23,11 @@ if [[ -z "$(which ghostty)" ]]; then
   git clone git@github.com:jakeprime/ghostty .
   git checkout jakeprime
 
-  sudo mise exec zig@0.17 -- zig build -Doptimize=ReleaseFast --prefix /usr/
+  sudo ~/.local/bin/mise exec zig@0.17 -- zig build -Doptimize=ReleaseFast -fno-sys=gtk4-layer-shell -fsys=fontconfig --prefix /usr/
+
+  if [[ $(which ghostty) ]]; then
+    sudo ln -sf $(which ghostty) /usr/bin/xdg-terminal-exec
+  fi
 
   popd
 fi

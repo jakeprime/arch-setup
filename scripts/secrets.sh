@@ -6,7 +6,7 @@ yay -S --needed --noconfirm lastpass-cli
 
 if ! lpass status; then
   export LPASS_AGENT_TIMEOUT=0
-  lpass login "$(git config get user.email)"
+  lpass login "jake@jakeprime.com"
 
   echo "$(lpass show --notes .authinfo)" >$HOME/.authinfo
 fi
@@ -25,8 +25,9 @@ if [[ $(ssh git@github.com 2>&1 | grep denied) ]]; then
   ssh-add $HOME/.ssh/id_archibald
 fi
 
-if ! pass; then
+if [[ ! $(pass) ]]; then
   sudo pacman -S --needed --noconfirm pass
+  chmod 0700 "$GNUPGHOME"
   echo "$(lpass show gpg/jake@jakeprime.com --field="Public Key")" | gpg --import
   echo "$(lpass show gpg/jake@jakeprime.com --field="Private Key")" | gpg --import
   # set to ultimate trust level (5)

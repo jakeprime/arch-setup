@@ -6,7 +6,7 @@ mkdir -p /tmp/arch-install
 
 if [[ ! -f "/tmp/arch-install/emacs" ]]; then
   sudo pacman -S --needed --noconfirm \
-    libgccjit libxpm tree-sitter
+    gtk3 gtk4 libgccjit libxpm tree-sitter
 
   DIR=/tmp/$(uuidgen)
   mkdir -p $DIR
